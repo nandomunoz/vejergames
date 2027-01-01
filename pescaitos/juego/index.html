@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>La Plaza de los Pescaítos</title><link rel="icon" href="data:,"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<div id="carga"><p>LA PLAZA DE LOS PESCAÍTOS</p><div role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p>LLENANDO LA FUENTE... <b>0%</b></p></div>
+<div id="escena">
+  <canvas id="c" width="1344" height="840"></canvas>
+  <div id="hud" hidden>
+    <div class="caja"><canvas id="cara" width="64" height="64"></canvas><div><div id="vidas"></div><div id="puntos">000000</div></div></div>
+    <div class="caja centro"><div>NIVEL <b id="nivel">1</b> · VUELTA <b id="vuelta">1/3</b></div><div id="barra"><i></i></div></div>
+    <div class="caja dcha"><div>TIEMPO <b id="tiempo">45</b></div><div>COMBO <b id="combo">x1</b></div></div>
+    <button id="bpausa" aria-label="Pausa"></button>
+  </div>
+  <div id="menu"></div>
+</div>
+<div id="tactil" hidden>
+  <div id="carriles" role="group" aria-label="Carril"><button data-a="c0">Dentro</button><button data-a="c1">Centro</button><button data-a="c2">Fuera</button></div>
+  <div id="gestos"><button data-a="corre"><canvas id="pcorre" width="144" height="160"></canvas><span>Correr</span></button><button data-a="salta"><canvas id="psalta" width="144" height="160"></canvas><span>Saltar</span></button><button data-a="agacha"><canvas id="pagacha" width="144" height="160"></canvas><span>Agachar</span></button></div>
+</div>
+<script src="iconos.js"></script><script src="giros.js"></script><script src="atlas.js"></script><script src="juego.js"></script>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vejer Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Juegos de navegador en pixel art sobre Vejer de la Frontera, para móvil, tableta y ordenador.">
+<meta property="og:title" content="Vejer Games">
+<meta property="og:description" content="Juegos en pixel art sobre Vejer de la Frontera. Pulsa Start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nandomunoz.com/vejergames/">
+<meta property="og:image" content="https://nandomunoz.com/vejergames/portada/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1a4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1a4a' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffc928' d='M1 1h2v3h1v2h1V4h1V1h1v3H6v2H5v1H3V6H2V4H1z'/%3E%3C/svg%3E">
+<link rel="preload" href="portada/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portada/estilo.css">
+</head>
+<body>
+<div id="mandos">
+  <button class="red" id="bmov" hidden></button>
+  <button class="red" id="bnoche"></button>
+  <button class="red" id="bson"></button>
+</div>
+
+<header id="portada">
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <button id="astro" aria-label="Cambiar entre día y noche" tabindex="-1"></button>
+  <div id="nubes" aria-hidden="true"></div>
+  <canvas id="pueblo" aria-hidden="true"></canvas>
+  <div id="marca"><h1 id="titulo" aria-label="Vejer Games"></h1></div>
+  <canvas id="aire" aria-hidden="true"></canvas>
+  <div id="inicio">
+    <button class="btn gran" id="start">Pulsa Start</button>
+    <button class="btn" id="soplar">Que sople el levante</button>
+  </div>
+</header>
+
+<main id="juegos"></main>
+
+<section id="proximo">
+  <canvas id="estrellas" aria-hidden="true"></canvas>
+  <div id="secreto">
+    <button id="bloque" aria-label="Golpear el bloque"></button>
+    <div><h2>Próximo juego</h2><p id="pista">Dale un golpe al bloque, a ver si suelta algo.</p></div>
+  </div>
+  <footer>
+    <p>Vejer Games, juegos sobre Vejer de la Frontera, Cádiz.</p>
+    <div><button class="btn" id="compartir">Compartir</button><a class="btn" href="#portada">Subir</a></div>
+  </footer>
+</section>
+
+<!-- Aquí se abre cada juego, a pantalla completa y sin tocar sus archivos -->
+<div id="consola" role="dialog" aria-modal="true" hidden>
+  <div id="salida">
+    <button id="lengua" aria-label="Opciones para volver a Vejer Games" aria-expanded="false"></button>
+    <div id="opciones" hidden><button class="btn" id="volver">Volver a Vejer Games</button><button class="btn" id="completa">Pantalla completa</button></div>
+  </div>
+</div>
+
+<noscript><p style="padding:24px">Activa JavaScript para ver los juegos.</p></noscript>
+<script src="juegos.js"></script>
+<script src="portada/pixel.js"></script>
+<script src="portada/sonido.js"></script>
+<script src="portada/escenas/pescaitos.js"></script>
+<script src="portada/portada.js"></script>
+</body>
+</html>
