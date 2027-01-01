@@ -10,8 +10,8 @@ let mov = !reducido.matches || lee("vejer-mov") === "1", noche, W = 0, H = 0, t 
 const JUEGOS = window.JUEGOS || [], ESC = window.ESCENAS || {};
 const cenefa = PIXEL.cenefa(), dentro = (j, r) => encodeURI(`${j.carpeta}/${r}`);
 const foto = {
-  monta(el) { this.f = el.querySelector(".foto"); }, mide(w, h) { this.h = h; },
-  mueve({ m }) { if (this.f) this.f.style.transform = `translateY(${(m * .07 * this.h).toFixed(1)}px)`; },
+  monta() {}, mide() {},
+  mueve() {},
 };
 $("#juegos").innerHTML = JUEGOS.map(j => `<section class="juego" id="${esc(j.carpeta)}" aria-label="${esc(j.nombre)}"><div class="pantalla" style="background:${esc(j.fondo || "#0b1a4a")}">
   <div class="cenefa" style="background-image:url(${cenefa})"></div><div class="nubes" aria-hidden="true"></div>
@@ -21,7 +21,7 @@ $("#juegos").innerHTML = JUEGOS.map(j => `<section class="juego" id="${esc(j.car
 const secciones = JUEGOS.map(j => {
   const el = document.getElementById(j.carpeta), e = ESC[j.carpeta] || Object.create(foto), n = el.querySelector(".nubes");
   const nubes = [[.1, .1, 0], [.5, .05, 1], [.82, .16, 2]].map(([x, y, i]) => { const c = PIXEL.nube(i, false); c.className = "nube"; n.append(c); return { c, x, y }; });
-  e.monta(el); return { el, e, nubes, ficha: el.querySelector(".ficha"), vista: false };
+  e.monta(el); return { el, e, nubes, vista: false, t: 1.4 };
 });
 
 /* ---------- portada ---------- */
@@ -94,20 +94,16 @@ const reposo = () => { racha = 0; viento = .2; petalos = []; ctx.clearRect(0, 0,
 let raton = 0, ratonS = 0, desl = 0;
 const dibuja = dt => {
   if (!W) return;
-  const y = mov ? scrollY : 0;
   desl += dt * viento * 90; ratonS += (raton - ratonS) * Math.min(1, dt * 5);
-  if (y < H) {
-    marca.style.transform = `translate(${(ratonS * -10).toFixed(1)}px,${(y * .42).toFixed(1)}px)`;
-    pueblo.style.transform = `translate(${(px + ratonS * 14).toFixed(1)}px,${(py + y * .12).toFixed(1)}px)`;
-    astro.style.transform = `translateY(${(y * .6).toFixed(1)}px)`;
-    for (const n of nubes) { const a = W + n.w * 2; n.c.style.transform = `translate(${((((n.x * W - desl * n.v) % a) + a) % a - n.w + ratonS * 6).toFixed(1)}px,${(n.y * H * .8 + y * (.75 - n.v * .35)).toFixed(1)}px)`; }
+  if (scrollY < H) {
+    marca.style.transform = `translate(${(ratonS * -10).toFixed(1)}px,0)`;
+    pueblo.style.transform = `translate(${(px + ratonS * 14).toFixed(1)}px,${py.toFixed(1)}px)`;
+    for (const n of nubes) { const a = W + n.w * 2; n.c.style.transform = `translate(${((((n.x * W - desl * n.v) % a) + a) % a - n.w + ratonS * 6).toFixed(1)}px,${(n.y * H * .8).toFixed(1)}px)`; }
   }
   for (const s of secciones) {
     if (!s.vista && dt) continue;
-    const r = s.el.getBoundingClientRect(), f = mov ? -r.top / s.h : .5, q = lim(mov ? f / 1.1 : .5, 0, 1), m = mov ? f - .55 : 0;
-    s.e.mueve({ m, q, t: mov ? t : .9 });
-    s.ficha.style.transform = `translateY(${(-m * .09 * s.h * (W > s.h ? 1 : .5)).toFixed(1)}px)`;
-    for (const n of s.nubes) { const w = n.c.width * 4, a = W + w * 2; n.c.style.transform = `translate(${((((n.x * W - (mov ? t * 14 : 0)) % a) + a) % a - w * .3).toFixed(1)}px,${(n.y * s.h + 20 + m * .3 * s.h).toFixed(1)}px)`; }
+    if (mov) s.t += dt; s.e.mueve(s.t, !mov);
+    for (const n of s.nubes) { const w = n.c.width * 4, a = W + w * 2; n.c.style.transform = `translate(${((((n.x * W - (mov ? t * 14 : 0)) % a) + a) % a - w * .3).toFixed(1)}px,${(n.y * s.h + 20).toFixed(1)}px)`; }
   }
 };
 let antes = 0, cuadro = 0, jugando = null;
@@ -138,7 +134,16 @@ const ponMov = v => {
   mov = v; raiz.classList.toggle("mov", v); raiz.classList.toggle("quieta", !v); iconos(); if (!W) return;
   if (!v) reposo(); mide(); s?.el.scrollIntoView(); antes = 0; pide();
 };
-const ve = el => el.scrollIntoView({ behavior: mov ? "smooth" : "auto" });
+/* desplazamiento suave propio: Chrome anula el suyo si Windows tiene las animaciones quitadas */
+let viaje = 0;
+const ve = el => {
+  cancelAnimationFrame(viaje);
+  const a = scrollY, b = Math.min(el.getBoundingClientRect().top + a, raiz.scrollHeight - innerHeight), d = lim(Math.abs(b - a) * .9, 450, 1100); let i = 0;
+  const anda = h => { i ||= h; const k = Math.min(1, (h - i) / d); scrollTo({ top: a + (b - a) * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2), behavior: "instant" }); if (k < 1) viaje = requestAnimationFrame(anda); };
+  viaje = requestAnimationFrame(anda);
+};
+for (const e of ["wheel", "touchstart"]) addEventListener(e, () => cancelAnimationFrame(viaje), { passive: true });
+document.querySelector('a[href="#portada"]').addEventListener("click", e => { e.preventDefault(); ve($("#portada")); });
 $("#bson").addEventListener("click", () => { ponSonido(!SONIDO.puesto); SONIDO.boton(); });
 $("#bnoche").addEventListener("click", () => { SONIDO.boton(); ponNoche(!noche); });
 astro.addEventListener("click", () => { SONIDO.boton(); ponNoche(!noche); });

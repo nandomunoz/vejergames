@@ -9,9 +9,9 @@
    texto     una frase corta
    logo      opcional: imagen del logo, dentro de la carpeta
    fondo     color de fondo de la sección
-   imagen    una imagen grande del juego, dentro de la carpeta: sale con parallax sin hacer nada más
+   imagen    una imagen grande del juego, dentro de la carpeta: llena la sección
 
-   Para un parallax por capas a medida, crea portada/escenas/<carpeta>.js (mira pescaitos.js)
+   Para una escena animada a medida, crea portada/escenas/<carpeta>.js (mira pescaitos.js)
    y cárgalo en index.html. Si existe, se usa en lugar de "imagen". */
 window.JUEGOS = [
   { carpeta: "pescaitos", entrada: "juego/index.html", nombre: "La Plaza de los Pescaítos",
