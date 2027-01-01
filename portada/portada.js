@@ -106,8 +106,8 @@ const dibuja = dt => {
     if (!s.vista && dt) continue;
     const r = s.el.getBoundingClientRect(), f = mov ? -r.top / s.h : .5, q = lim(mov ? f / 1.1 : .5, 0, 1), m = mov ? f - .55 : 0;
     s.e.mueve({ m, q, t: mov ? t : .9 });
-    s.ficha.style.transform = `translateY(${(-m * .05 * s.h).toFixed(1)}px)`;
-    for (const n of s.nubes) { const w = n.c.width * 4, a = W + w * 2; n.c.style.transform = `translate(${((((n.x * W - (mov ? t * 14 : 0)) % a) + a) % a - w * .3).toFixed(1)}px,${(n.y * s.h + 20 + m * .22 * s.h).toFixed(1)}px)`; }
+    s.ficha.style.transform = `translateY(${(-m * .09 * s.h * (W > s.h ? 1 : .5)).toFixed(1)}px)`;
+    for (const n of s.nubes) { const w = n.c.width * 4, a = W + w * 2; n.c.style.transform = `translate(${((((n.x * W - (mov ? t * 14 : 0)) % a) + a) % a - w * .3).toFixed(1)}px,${(n.y * s.h + 20 + m * .3 * s.h).toFixed(1)}px)`; }
   }
 };
 let antes = 0, cuadro = 0, jugando = null;

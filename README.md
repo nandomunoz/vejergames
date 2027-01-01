@@ -2,7 +2,7 @@
 
 Juegos de navegador en pixel art sobre Vejer de la Frontera, para móvil, tableta y ordenador.
 
-**Jugar:** https://nandomunoz.github.io/vejergames/
+**Jugar:** https://nandomunoz.com/vejergames/
 
 ## En local
 

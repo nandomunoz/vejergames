@@ -16,7 +16,7 @@
     <div class="suelo"><div class="losas"></div><img src="portada/img/pescaitos-suelo.webp" width="1344" height="840" alt="">${RANAS.map(r => pieza(r[0], "rana")).join("")}</div>
     ${PECES.map(p => pieza(p[0], "pez")).join("")}${pieza("geiser1", "geiser")}${pieza("geiser1", "geiser")}
     ${NINOS.map(n => `<i class="nino" style="width:288px;height:320px;background:url(${J}${n[0]}.webp)"></i>`).join("")}</div>
-    <div class="delante">${pieza("rey")}</div><div class="delante">${pieza("ranaFrente")}</div>
+    <div class="delante">${pieza("rey")}</div>
     <style>#pescaitos .suelo i,#pescaitos .suelo img,#pescaitos .losas{position:absolute;left:0;top:0;transform-origin:0 0}#pescaitos .lona>i,#pescaitos .delante i{display:block;transform-origin:0 0}
     #pescaitos .losas{top:836px;width:1344px;height:700px;background:linear-gradient(#a8916f,#a8916f) 0 58px/100% 3px no-repeat,linear-gradient(#a8916f,#a8916f) 0 158px/100% 4px no-repeat,linear-gradient(#a8916f,#a8916f) 0 300px/100% 5px no-repeat,#dcc4a1}</style>`;
 
@@ -30,15 +30,17 @@
       const alto = W <= H, cx = alto ? .5 : .58;
       const s = alto ? Math.max(W / 1344, Math.min(W / 620, H * .6 / 815)) : Math.max(cx * W / 672, H / 815);
       const ver = H / s, y0 = alto ? -H * .25 / s : (815 - ver) * .55;
-      this.m = { W, H, s, alto, x: cx * W - 672 * s, y: -y0 * s, x0: 672 - cx * W / s, ancho: W / s, pies: alto ? 742 : Math.min(778, y0 + ver - 14) };
-      this.p.lona.style.transform = `translate(${this.m.x}px,${this.m.y}px) scale(${s})`;
+      this.m = { cx, W, H, s, alto, x: cx * W - 672 * s, y: -y0 * s, x0: 672 - cx * W / s, ancho: W / s, pies: alto ? 742 : Math.min(778, y0 + ver - 14) };
       RANAS.forEach((r, i) => pon(this.p.ranas[i], r[0], r[1], r[2], r[3], r[4] || 1));
     },
     /* m: -1,5 entrando, 0 centrada, 1,5 saliendo.  q: avance de 0 a 1 mientras está fija.  t: segundos */
     mueve({ m, q, t }) {
       const { W, H, s, alto, x0, ancho, pies } = this.m, p = this.p, u = H / s;
-      p.fondo.style.transform = `translateY(${(m * .07 * u).toFixed(1)}px)`;
-      const ys = -m * .035 * u; p.suelo.style.transform = `translateY(${ys.toFixed(1)}px)`;
+      /* la plaza va entera: jardineras, bancos y palmeras pisan casas y suelo, y separarlos los duplicaría.
+         Se acerca despacio mientras se hace scroll; la profundidad la dan cielo, peces, niños y logo */
+      const ys = m * .03 * u, z = 1 + (m + 1.5) * .035, ox = this.m.cx * W, oy = this.m.y + 480 * s;
+      p.lona.style.transform = `translate(${(ox - 672 * s * z).toFixed(1)}px,${(oy - 480 * s * z).toFixed(1)}px) scale(${(s * z).toFixed(4)})`;
+      p.fondo.style.transform = p.suelo.style.transform = `translateY(${ys.toFixed(1)}px)`;
       PECES.forEach(([n, x, h, f], i) => {
         const k = (q * 1.6 + t * .32 + f) % 1, a = Math.min(1, k / .55), e = p.peces[i], d = x < 672 ? 1 : -1;
         e.style.opacity = a < 1 ? 1 : 0; pon(e, n, x + d * (a - .5) * 90, 505 + ys - Math.sin(a * Math.PI) * h, .55, -d, (a - .5) * 90);
@@ -54,13 +56,12 @@
       NINOS.forEach(([, dx, dy], i) => {
         const x = x0 - 120 + ((lleva - dx * (alto ? .8 : 1) + vuelta * 2) % vuelta), n = p.ninos[i], f = ((x / 46 + i) | 0) % 4;
         n.style.backgroundPosition = `${-f * 288}px 0`;
-        n.style.transform = `translate(${x.toFixed(1)}px,${(pies + ys * 1.6 - dy).toFixed(1)}px) scale(${e}) translate(-144px,-318px)`;
+        n.style.transform = `translate(${x.toFixed(1)}px,${(pies - m * (m > 0 ? .012 : .07) * u - dy).toFixed(1)}px) scale(${e}) translate(-144px,-318px)`;
       });
       /* primer plano: se mueve más que nadie */
       const g = Math.max(.9, Math.min(2.6, H / 420)) * (alto ? .75 : 1);
       const v = q * 1.25 - .1; pon(p.del[0], "rey", W * (1.08 - v * 1.15), H * (.72 - Math.sin(Math.max(0, Math.min(1, v)) * Math.PI) * .42), g * .8, -1, -50 + v * 100);
       p.del[0].style.opacity = alto ? 0 : 1;
-      pon(p.del[1], "ranaFrente", W * (alto ? .98 : .96), H * Math.max(1.05, 1.14 - m * .2), g * (alto ? .72 : .85));
     },
   };
 })();
