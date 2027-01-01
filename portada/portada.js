@@ -219,6 +219,11 @@ $("#completa").addEventListener("click", () => { aCompleta(); despliega(false); 
 $("#volver").addEventListener("click", () => history.state?.juego ? history.back() : (history.replaceState(null, "", location.pathname + location.search), cierraJuego()));
 const segunUrl = () => { const c = location.hash.startsWith("#jugar/") && decodeURIComponent(location.hash.slice(7)), j = c && JUEGOS.find(j => j.carpeta === c); if (j && !jugando) abreJuego(j); else if (!j) cierraJuego(); };
 addEventListener("popstate", segunUrl);
+/* opcional: el juego puede avisar de que hay partida en marcha y la lengüeta se aparta para no tapar sus mandos */
+addEventListener("message", e => {
+  if (!jugando || e.source !== consola.querySelector("iframe")?.contentWindow || e.data?.vejer !== "estado") return;
+  $("#salida").hidden = !!e.data.jugando; if (e.data.jugando) despliega(false);
+});
 addEventListener("pageshow", e => { if (e.persisted) { antes = 0; pide(); } });
 
 /* ---------- arranque ---------- */
