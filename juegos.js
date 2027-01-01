@@ -1,28 +1,20 @@
-/* LA LISTA DE JUEGOS. Es lo único que hay que tocar para añadir uno.
+/* LA LISTA DE JUEGOS. Cada bloque es una sección a pantalla completa de la landing.
 
-   1. Mete el juego en su carpeta, con su index.html:   mi-juego/index.html
-   2. Añade aquí su bloque (o cambia listo a true).
+   1. Mete el juego en su carpeta. La landing nunca toca nada de dentro.
+   2. Añade aquí su bloque, en el orden en que quieras que salga.
 
    carpeta   nombre de la carpeta del juego
-   nombre    lo que pone en el azulejo
+   entrada   página que abre el juego, dentro de su carpeta
+   nombre    nombre del juego
    texto     una frase corta
-   puerta    color de la puerta (en Vejer: granate, madera o verde)
-   portada   opcional: imagen vertical dentro de la carpeta, p. ej. "portada.webp"
-   dibujo    opcional, si no hay portada: cometa, molino, fuente, ibis, cobijada, gato
-   listo     true = puerta abierta y se puede jugar; false = puerta entornada, en obras
+   logo      opcional: imagen del logo, dentro de la carpeta
+   fondo     color de fondo de la sección
+   imagen    una imagen grande del juego, dentro de la carpeta: sale con parallax sin hacer nada más
 
-   Los seis de abajo son ideas de ejemplo: cámbialos o bórralos. */
+   Para un parallax por capas a medida, crea portada/escenas/<carpeta>.js (mira pescaitos.js)
+   y cárgalo en index.html. Si existe, se usa en lugar de "imagen". */
 window.JUEGOS = [
-  { carpeta: "levante", nombre: "Levante", texto: "Vuela la cometa en El Palmar sin que el viento te la quite de las manos.",
-    puerta: "#5b1f22", dibujo: "cometa", listo: false },
-  { carpeta: "molinos", nombre: "Los molinos", texto: "Orienta las aspas y muele el trigo antes de que cambie el aire.",
-    puerta: "#4b2e1e", dibujo: "molino", listo: false },
-  { carpeta: "ranas", nombre: "Las ranas de la plaza", texto: "Salta de azulejo en azulejo por la fuente de la plaza de España.",
-    puerta: "#1f4f3a", dibujo: "fuente", listo: false },
-  { carpeta: "ibis", nombre: "El ibis de la Barca", texto: "Planea junto al tajo de La Barca y vuelve al nido.",
-    puerta: "#1f4f3a", dibujo: "ibis", listo: false },
-  { carpeta: "cobijada", nombre: "La cobijada", texto: "Cruza el pueblo de noche sin que nadie te reconozca.",
-    puerta: "#5b1f22", dibujo: "cobijada", listo: false },
-  { carpeta: "azoteas", nombre: "Gato de azotea", texto: "De azotea en azotea hasta la torre de la iglesia.",
-    puerta: "#4b2e1e", dibujo: "gato", listo: false },
+  { carpeta: "pescaitos", entrada: "juego/index.html", nombre: "La Plaza de los Pescaítos",
+    texto: "Da vueltas a la fuente, atrapa peces y esquiva los chorros de las ranas.",
+    logo: "juego/img/logo.webp", fondo: "#108eee", imagen: "juego/img/plaza.webp" },
 ];
