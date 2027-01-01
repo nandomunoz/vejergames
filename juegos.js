@@ -17,4 +17,7 @@ window.JUEGOS = [
   { carpeta: "pescaitos", entrada: "juego/index.html", nombre: "La Plaza de los Pescaítos",
     texto: "Da vueltas a la fuente, atrapa peces y esquiva los chorros de las ranas.",
     logo: "juego/img/logo.webp", fondo: "#108eee", imagen: "juego/img/plaza.webp" },
+  { carpeta: "castillo", entrada: "juego/index.html", nombre: "El Candil de Oro",
+    texto: "Entra en el castillo con Lola, baja al aljibe a la luz del candil y sube a la torre esquivando trampas.",
+    fondo: "#3a86d8", imagen: "juego/img/portada.webp" },
 ];
