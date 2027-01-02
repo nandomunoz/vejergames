@@ -74,6 +74,8 @@ Carga con barra de progreso, título (Jugar, Cómo jugar, sonido, pantalla compl
 
 «Cómo jugar» enseña los mandos del dispositivo que se está usando en ese momento (teclas, botones o gestos), y el primer nivel los recuerda en pantalla.
 
+Todos los juegos tienen una pantalla de Ajustes, a la que se llega desde el título y desde la pausa, con la opción «Vidas infinitas». Siempre viene desactivada: la enciende el jugador. Se guarda en `localStorage` con clave `<carpeta>-infinitas`, dentro de `try`. Con ella activa no se acaba la partida por quedarse sin vidas, y el marcador lo indica con «∞».
+
 ## 7. Conectar con la landing
 
 1. Añade el bloque del juego en `juegos.js` (carpeta, entrada, nombre, texto, logo, fondo, imagen).
