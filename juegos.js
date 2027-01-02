@@ -20,4 +20,7 @@ window.JUEGOS = [
   { carpeta: "castillo", entrada: "juego/index.html", nombre: "El Candil de Oro",
     texto: "Entra en el castillo con Lola, baja al aljibe a la luz del candil y sube a la torre esquivando trampas.",
     fondo: "#3a86d8", imagen: "juego/img/portada.webp" },
+  { carpeta: "levante", entrada: "juego/index.html", nombre: "Candela y el Levante",
+    texto: "Corre y salta por la Judería, los tejados y los molinos para rescatar los pescaítos que se llevó el viento.",
+    fondo: "#2a86e8", imagen: "juego/img/portada.webp" },
 ];
